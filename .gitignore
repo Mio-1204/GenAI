@@ -1,0 +1,8 @@
+# Node.js files to ignore
+node_modules
+.env
+.DS_Store
+
+# Optional (for local dev clutter)
+*.log
+npm-debug.log*

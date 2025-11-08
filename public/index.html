@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dataset → Infographic</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Dataset → Infographic</h1>
+      <p>Upload a CSV, choose a column, or let AI summarize the entire dataset.</p>
+    </header>
+
+    <main>
+      <!-- STEP 1: Upload -->
+      <section class="card" id="uploadSection">
+        <h2>1️⃣ Upload your CSV</h2>
+        <input type="file" id="fileInput" accept=".csv" />
+        <p id="fileInfo" class="muted">No file selected.</p>
+      </section>
+
+      <!-- STEP 2: Options (visible after upload) -->
+      <section id="configSection" class="card hidden">
+        <h2>2️⃣ Choose what to summarize</h2>
+
+        <div class="options">
+          <label>
+            <input type="radio" name="summaryType" value="column" checked />
+            Single numeric column:
+          </label>
+          <select id="numericColumnSelect"></select>
+          <br /><br />
+
+          <label>
+            <input type="radio" name="summaryType" value="whole" />
+            Entire dataset
+          </label>
+        </div>
+
+        <button id="generateBtn" class="primary-btn">Generate Infographic</button>
+      </section>
+
+      <!-- STEP 3: Output -->
+      <section id="infographicSection" class="card hidden">
+        <h2 id="infographicTitle"></h2>
+        <div class="kpi-grid">
+          <div><b>Rows:</b> <span id="kpiRows"></span></div>
+          <div><b>Min:</b> <span id="kpiMin"></span></div>
+          <div><b>Max:</b> <span id="kpiMax"></span></div>
+          <div><b>Mean:</b> <span id="kpiMean"></span></div>
+          <div><b>Median:</b> <span id="kpiMedian"></span></div>
+        </div>
+        <h3>AI Summary</h3>
+        <p id="summaryText"></p>
+      </section>
+    </main>
+
+    <footer>
+      <p class="muted">Built entirely with Generative AI · CSV → Insights & Summary</p>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
